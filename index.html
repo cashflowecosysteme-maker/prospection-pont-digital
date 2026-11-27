@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chasse NyXia — Pont Digital</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/cashflowecosysteme-maker/pontdigital/main/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <nav class="topbar">
+    <div class="brand">PONT DIGITAL <span class="sub">• Division Prospection</span></div>
+    <div class="nav-links">
+      <a href="/index.html" class="active">Chasse NyXia</a>
+      <a href="/prospects.html">À valider & Envoyer</a>
+      <a href="/conversions.html">Suivi & Convertis</a>
+      <a href="/equipe.html" id="navTeam" style="display:none">Équipe</a>
+      <span id="userBadge" class="badge badge-lilac"></span>
+      <button class="btn btn-ghost" onclick="logout()" style="padding:0.35rem 0.7rem;font-size:0.8rem">Quitter</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Lancer une exploration ciblée</h1>
+      <p>NyXia analyse les fiches Google Business et la visibilité IA des commerces locaux, puis prépare des approches sans spam.</p>
+    </div>
+
+    <div class="card">
+      <h2>Paramètres de la mission</h2>
+      <form class="form-grid" onsubmit="launchHunt(event)">
+        <div class="field">
+          <label>Secteur / Métier ciblé</label>
+          <input type="text" id="niche" value="Salon de coiffure" required>
+        </div>
+        <div class="field">
+          <label>Ville ou Quartier</label>
+          <input type="text" id="city" value="Montréal" required>
+        </div>
+        <div class="field">
+          <label>Nombre max à analyser</label>
+          <select id="limit">
+            <option value="10">10 commerces (rapide)</option>
+            <option value="20">20 commerces</option>
+            <option value="40">40 commerces</option>
+          </select>
+        </div>
+        <button type="submit" id="huntBtn" class="btn btn-gold">Lancer la chasse NyXia</button>
+      </form>
+      <div id="huntLog" style="margin-top:1.2rem"></div>
+    </div>
+  </main>
+  <script src="/js/stars.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
