@@ -1,0 +1,26 @@
+name = "pontdigital-prospection"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB_PROSPECTION"
+database_name = "db-pontdigital-prospection"
+database_id = "A_REMPLACER_APRES_CREATION_D1"
+
+[[r2_buckets]]
+binding = "R2_PROSPECTION"
+bucket_name = "r2-pontdigital-prospection"
+
+# Secrets à configurer dans Cloudflare Dashboard > Settings > Variables and Secrets :
+# - MASTER_ADMIN_PASSWORD
+# - GOOGLE_PLACES_API_KEY
+# - OPENROUTER_API_KEY
+# - RESEND_API_KEY
+# - CLOUDFLARE_ACCOUNT_ID
+# - CLOUDFLARE_API_TOKEN (avec permission Browser Rendering Edit)
+# - FROM_EMAIL (ex: "Diane Boyer <diane@pontdigital.ca>")
