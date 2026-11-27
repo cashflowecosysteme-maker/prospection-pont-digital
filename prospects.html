@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prospects & Courriels — Pont Digital</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/cashflowecosysteme-maker/pontdigital/main/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <nav class="topbar">
+    <div class="brand">PONT DIGITAL <span class="sub">• Division Prospection</span></div>
+    <div class="nav-links">
+      <a href="/index.html">Chasse NyXia</a>
+      <a href="/prospects.html" class="active">À valider & Envoyer</a>
+      <a href="/conversions.html">Suivi & Convertis</a>
+      <a href="/equipe.html" id="navTeam" style="display:none">Équipe</a>
+      <span id="userBadge" class="badge badge-lilac"></span>
+      <button class="btn btn-ghost" onclick="logout()" style="padding:0.35rem 0.7rem;font-size:0.8rem">Quitter</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Dossiers qualifiés par NyXia</h1>
+      <p>Vérifie les lacunes relevées, ajuste le message transparent si nécessaire et valide l'envoi.</p>
+    </div>
+    <div class="card" id="prospectsList">Chargement des prospects...</div>
+  </main>
+  <script src="/js/stars.js"></script>
+  <script src="/js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => loadProspects('to_review'));</script>
+</body>
+</html>
