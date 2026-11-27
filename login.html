@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Pont Digital Prospection</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/cashflowecosysteme-maker/pontdigital/main/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="login-wrapper">
+    <div class="card login-box">
+      <h2 style="text-align:center;border:none;font-size:1.35rem">Pont Digital <span style="color:var(--lilac-ice);font-weight:400">| NyXia</span></h2>
+      <p style="text-align:center;color:var(--silver-soft);font-size:0.88rem;margin-bottom:1.4rem">Division Prospection & Audits IA</p>
+      <form id="loginForm" style="display:grid;gap:1rem">
+        <div class="field">
+          <label>Identifiant (laisser vide pour Master Admin)</label>
+          <input type="text" id="username" placeholder="Ex: Sarah">
+        </div>
+        <div class="field">
+          <label>Mot de passe</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;margin-top:0.4rem">Entrer dans le portail</button>
+        <p id="loginErr" style="color:#ff8a8a;font-size:0.85rem;text-align:center"></p>
+      </form>
+    </div>
+  </div>
+  <script src="/js/stars.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          password: document.getElementById('password').value
+        })
+      });
+      if (res.ok) window.location.href = '/index.html';
+      else document.getElementById('loginErr').textContent = 'Mot de passe ou identifiant incorrect.';
+    });
+  </script>
+</body>
+</html>
