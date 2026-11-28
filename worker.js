@@ -11,8 +11,8 @@ export default {
       return serveR2File(path.replace('/r2/', ''), env);
     }
 
-    // 2. Fichiers statiques publics (CSS, JS, page login)
-    const publicPaths = ['/login.html', '/css/style.css', '/js/stars.js', '/js/app.js'];
+    // 2. Fichiers statiques publics (avec ou sans extension .html)
+    const publicPaths = ['/login', '/login.html', '/css/style.css', '/js/stars.js', '/js/app.js'];
     if (publicPaths.includes(path)) {
       return env.ASSETS.fetch(request);
     }
@@ -23,7 +23,7 @@ export default {
       if (path.startsWith('/api/')) {
         return jsonResponse({ error: 'Non autorisé' }, 401);
       }
-      return Response.redirect(`${url.origin}/login.html`, 302);
+      return Response.redirect(`${url.origin}/login`, 302);
     }
 
     // 4. Routes API Protégées
@@ -56,14 +56,9 @@ export default {
       if (request.method === 'DELETE') return handleDeleteTeamUser(url, env);
     }
 
-    // Protection de la page equipe.html pour non-master
-    if (path === '/equipe.html' && session.role !== 'master') {
-      return Response.redirect(`${url.origin}/index.html`, 302);
-    }
-
-    // Redirection racine vers index.html
-    if (path === '/') {
-      return env.ASSETS.fetch(new Request(`${url.origin}/index.html`, request));
+    // Protection de la page equipe pour non-master
+    if ((path === '/equipe' || path === '/equipe.html') && session.role !== 'master') {
+      return Response.redirect(`${url.origin}/`, 302);
     }
 
     return env.ASSETS.fetch(request);
@@ -119,6 +114,8 @@ async function verifySession(request, env) {
   const match = cookie.match(/pd_session=([a-zA-Z0-9-]+)/);
   if (!match) return null;
 
+  if (!env.DB_PROSPECTION) return null;
+
   const session = await env.DB_PROSPECTION.prepare(
     'SELECT username, role, expires_at FROM sessions WHERE token = ?'
   ).bind(match[1]).first();
@@ -130,7 +127,7 @@ async function verifySession(request, env) {
 async function handleLogout(request, env) {
   const cookie = request.headers.get('Cookie') || '';
   const match = cookie.match(/pd_session=([a-zA-Z0-9-]+)/);
-  if (match) {
+  if (match && env.DB_PROSPECTION) {
     await env.DB_PROSPECTION.prepare('DELETE FROM sessions WHERE token = ?').bind(match[1]).run();
   }
   return new Response(JSON.stringify({ ok: true }), {
@@ -176,7 +173,6 @@ async function handleHunt(request, env) {
   const { niche, city, limit = 10 } = await request.json();
   const maxItems = Math.min(Number(limit) || 10, 40);
 
-  // 1. Appel Google Places API (New)
   const placesRes = await fetch('https://places.googleapis.com/v1/places:searchText', {
     method: 'POST',
     headers: {
@@ -196,11 +192,9 @@ async function handleHunt(request, env) {
   const processed = [];
 
   for (const place of places) {
-    // Vérifier si déjà en base
     const exists = await env.DB_PROSPECTION.prepare('SELECT id FROM prospects WHERE place_id = ?').bind(place.id).first();
     if (exists) continue;
 
-    // 2. Analyse des signaux Google Business délaissé
     const reasons = [];
     let score = 0;
 
@@ -222,7 +216,6 @@ async function handleHunt(request, env) {
       reasons.push(`${unanswered} avis récents sans réponse du propriétaire`);
     }
 
-    // 3. Extraction site web via Cloudflare Browser Rendering REST API
     let extractedEmail = '';
     let emailSource = '';
     let hasSchemaOrg = 0;
@@ -245,10 +238,8 @@ async function handleHunt(request, env) {
       }
     }
 
-    // Ne retenir que les fiches ayant au moins une lacune notable
     if (score < 15) continue;
 
-    // 4. Rédaction du courriel sans spam par NyXia via OpenRouter
     const draft = await generateNyxiaEmail({
       name: place.displayName?.text || 'Entreprise',
       niche,
@@ -297,7 +288,6 @@ async function inspectWebsiteWithCloudflare(targetUrl, placeId, env) {
     'Content-Type': 'application/json'
   };
 
-  // Extraction du contenu HTML pour trouver le courriel et Schema.org
   const contentRes = await fetch(`${baseApi}/content`, {
     method: 'POST',
     headers,
@@ -310,7 +300,6 @@ async function inspectWebsiteWithCloudflare(targetUrl, placeId, env) {
   const validEmails = emailMatch.filter(e => !e.endsWith('.png') && !e.endsWith('.jpg') && !e.includes('sentry') && !e.includes('wixpress'));
   const hasSchema = html.includes('application/ld+json') && (html.includes('LocalBusiness') || html.includes('HairSalon') || html.includes('Organization'));
 
-  // Capture d'écran enregistrée dans R2
   let screenshotKey = '';
   const shotRes = await fetch(`${baseApi}/screenshot`, {
     method: 'POST',
