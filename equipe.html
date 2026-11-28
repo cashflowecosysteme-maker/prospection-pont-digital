@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accès Équipe — Pont Digital</title>
+  <link rel="icon" href="https://raw.githubusercontent.com/cashflowecosysteme-maker/pontdigital/main/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <nav class="topbar">
+    <div class="brand">PONT DIGITAL <span class="sub">• Division Prospection</span></div>
+    <div class="nav-links">
+      <a href="/index.html">Chasse NyXia</a>
+      <a href="/prospects.html">À valider & Envoyer</a>
+      <a href="/conversions.html">Suivi & Convertis</a>
+      <a href="/equipe.html" class="active" id="navTeam">Équipe</a>
+      <span id="userBadge" class="badge badge-lilac"></span>
+      <button class="btn btn-ghost" onclick="logout()" style="padding:0.35rem 0.7rem;font-size:0.8rem">Quitter</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>Gestion des accès Équipe</h1>
+      <p>Crée des identifiants dédiés pour ton équipe sans jamais partager ton mot de passe Master Admin.</p>
+    </div>
+
+    <div class="card">
+      <h2>Ajouter un membre</h2>
+      <form class="form-grid" onsubmit="createTeamUser(event)">
+        <div class="field">
+          <label>Prénom ou identifiant</label>
+          <input type="text" id="newUsername" required placeholder="Ex: Marie">
+        </div>
+        <div class="field">
+          <label>Mot de passe attribué</label>
+          <input type="text" id="newPassword" required placeholder="Min. 6 caractères">
+        </div>
+        <button type="submit" class="btn btn-gold">Créer l'accès</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Membres actifs</h2>
+      <div id="teamList">Chargement...</div>
+    </div>
+  </main>
+  <script src="/js/stars.js"></script>
+  <script src="/js/app.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', loadTeam);</script>
+</body>
+</html>
