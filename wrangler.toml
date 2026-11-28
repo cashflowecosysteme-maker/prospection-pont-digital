@@ -7,3 +7,12 @@ compatibility_flags = ["nodejs_compat"]
 directory = "./"
 binding = "ASSETS"
 run_worker_first = true
+
+[[d1_databases]]
+binding = "DB_PROSPECTION"
+database_name = "db-pontdigital-prospection"
+database_id = "584f564d-ff1e-4095-92b9-291d1773717a"
+
+[[r2_buckets]]
+binding = "R2_PROSPECTION"
+bucket_name = "r2-pontdigital-prospection"
